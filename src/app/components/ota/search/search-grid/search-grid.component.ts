@@ -31,10 +31,10 @@ export class SearchGridComponent {
 
   colDefs: ColDef[] = [
     { field: 'remitCompetence', headerName: 'Φορέας άσκησης', flex: 1 },
-    { field: 'remitType', headerName: 'Τύπος', flex: 2},
-    { field: 'remitLocalOrGlobal', headerName:"Αυτοδιοικητική Αρμοδιότητα", flex: 1 },
-    { field: 'publicPolicyAgency_organization', headerName: 'Φορέας Δημόσιας Πολιτικής', flex: 1 },
-    { field: 'publicPolicyAgency_organizationType', headerName: 'Τύπος Φορέα Δημόσιας Πολιτικής', flex: 1 },
+    // { field: 'remitType', headerName: 'Τύπος', flex: 2},
+    // { field: 'remitLocalOrGlobal', headerName:"Αυτοδιοικητική Αρμοδιότητα", flex: 1 },
+    // { field: 'publicPolicyAgency_organization', headerName: 'Φορέας Δημόσιας Πολιτικής', flex: 1 },
+    // { field: 'publicPolicyAgency_organizationType', headerName: 'Τύπος Φορέα Δημόσιας Πολιτικής', flex: 1 },
     {
       field: 'remitText',
       headerName: 'Αρμοδιότητα',

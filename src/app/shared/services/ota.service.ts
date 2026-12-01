@@ -74,12 +74,15 @@ export class OtaService {
   
       // Add organization units legal provisions data
       remits.forEach(node => {
+        console.log(node)
         data.push({
           'Φορέας άσκησης αρμοδιότητας': node.remitCompetence,
-          'Τύπος αρμοδιότητας': node.remitType,
-          'Αυτοδιοικητική Αρμοδιότητα/Κρατική': node.remitLocalOrGlobal,
-          'Φορέας Δημόσιας Πολιτικής': node.publicPolicyAgency_organization,
-          'Τύπος Φορέα Δημόσιας Πολιτικής': node.publicPolicyAgency_organizationType
+          "Αρμοδιότητα": node.remitText
+          // 'Τύπος αρμοδιότητας': node.remitType,
+          // 'Αυτοδιοικητική Αρμοδιότητα/Κρατική': node.remitLocalOrGlobal,
+          // 'Φορέας Δημόσιας Πολιτικής': node.publicPolicyAgency_organization,
+          // 'Τύπος Φορέα Δημόσιας Πολιτικής': node.publicPolicyAgency_organizationType
+
         });
       });
   
