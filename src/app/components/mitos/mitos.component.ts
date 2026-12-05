@@ -13,7 +13,7 @@ import { MitosService } from 'src/app/shared/services/mitos.service';
 @Component({
   selector: 'app-mitos',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, AgGridAngular, GridLoadingOverlayComponent],
   templateUrl: './mitos.component.html',
   styleUrl: './mitos.component.css',
 })
@@ -26,7 +26,7 @@ export class MitosComponent {
   autoSizeStrategy = this.constMitosService.autoSizeStrategy;
 
   loadingOverlayComponent = GridLoadingOverlayComponent;
-  loadingOverlayComponentParams = { loadingMessage: 'Αναζήτηση φορέων...' };
+  loadingOverlayComponentParams = { loadingMessage: 'Αναζήτηση διαδικασιών...' };
 
   gridApi!: GridApi<IMitos[]>;
   private filterChange$ = new Subject<void>();
@@ -65,6 +65,20 @@ export class MitosComponent {
     };
 
     this.gridApi.setGridOption('datasource', datasource);
+  }
+
+  onCellClicked(event: any): void {
+    // if (event.colDef.field == "preferredLabel") {
+    //   this.modalService.showOrganizationDetails(event.data.code);
+    // } else if (event.colDef.field == "subOrganizationOf.preferredLabel") {
+    //   this.modalService.showOrganizationDetails(event.data.subOrganizationOf.code);
+    // } 
+    console.log(event);
+  }
+
+  onFilterChanged() {
+    this.filterChange$.next();
+    // console.log('Filter changed, triggering data reload', this.gridApi.getFilterModel());
   }
 
   onSortChanged() {
