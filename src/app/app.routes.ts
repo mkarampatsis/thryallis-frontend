@@ -63,6 +63,10 @@ export const routes: Routes = [
     loadChildren: () => import('./components/ota/ota.routes').then((m) => m.OtaRoutes),
   },
   {
+    path: 'mitos',
+    loadChildren: () => import('./components/mitos/mitos.routes').then((m) => m.MitosRoutes),
+  },
+  {
     path: 'landing',
     loadChildren: () => import('./components/landing/landing.routes').then((m) => m.LandingRoutes),
   },
