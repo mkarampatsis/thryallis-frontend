@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { AgGridAngular } from 'ag-grid-angular';
+import { AgGridAngular, ICellRendererAngularComp } from 'ag-grid-angular';
 import { ColDef, GridApi, GridReadyEvent, IDatasource, IGetRowsParams } from 'ag-grid-community';
 import { firstValueFrom } from 'rxjs';
 import { Subject } from 'rxjs/internal/Subject';
@@ -21,8 +21,10 @@ export class MitosComponent {
   mitosService = inject(MitosService);
   constMitosService = inject(ConstMitosService);
 
+  private showCheckboxes = false;
+  
   defaultColDef = this.constMitosService.defaultColDef;
-  colDefs: ColDef[] = [];
+  colDefs: ColDef[] = this.constMitosService.MITOS_COL_DEFS;
   autoSizeStrategy = this.constMitosService.autoSizeStrategy;
 
   loadingOverlayComponent = GridLoadingOverlayComponent;
@@ -31,6 +33,15 @@ export class MitosComponent {
   gridApi!: GridApi<IMitos[]>;
   private filterChange$ = new Subject<void>();
   private sortChange$ = new Subject<void>();
+
+  // ngOnInit() {
+  //   this.colDefs = this.constMitosService.MITOS_COL_DEFS.map((col, index) => {
+  //     if (index === 0 && !this.showCheckboxes) {
+  //       return { ...col, hide: true };
+  //     }
+  //     return col;
+  //   });
+  // }
 
   onGridReady(params: GridReadyEvent<IMitos[]>): void {
     this.gridApi = params.api;
@@ -48,13 +59,12 @@ export class MitosComponent {
           const response = await firstValueFrom(
             this.mitosService.getAllMitosPagination(page, pageSize, p.filterModel, p.sortModel),
           );
-
           const transformedRows = response.rows.map((org: IMitos) => ({
             ...org,
           }));
 
           this.gridApi.hideOverlay();
-
+          
           p.successCallback(transformedRows, response.total);
         } catch (err) {
           console.error('Error fetching data:', err);
@@ -74,6 +84,8 @@ export class MitosComponent {
     //   this.modalService.showOrganizationDetails(event.data.subOrganizationOf.code);
     // } 
     console.log(event);
+    const url = `https://id.mitos.gov.gr/${event.data.service_id}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   onFilterChanged() {
@@ -139,5 +151,64 @@ export class MitosComponent {
       this.gridApi.refreshInfiniteCache?.();
       this.gridApi.refreshServerSide?.({ purge: true });
     }
+  }
+}
+
+@Component({
+  selector: 'app-html-cell-renderer',
+  standalone: true,
+  imports: [NgIf],
+  template: `
+    <div
+      [innerHTML]="shortText"
+      *ngIf="!showFullText"></div>
+    <div
+      [innerHTML]="params.value"
+      *ngIf="showFullText"></div>
+    <button
+      class="btn btn-info btn-sm mb-2"
+      *ngIf="isLongText"
+      (click)="toggleText()">
+      {{ showFullText ? 'Σύμπτυξη' : 'Περισσότερα' }}
+    </button>
+  `,
+})
+export class HtmlCellRenderer implements ICellRendererAngularComp {
+  params: any;
+  showFullText = false;
+  shortText = '';
+  isLongText = false;
+
+  agInit(params: any): void {
+    this.params = params;
+    const value = params.value ?? '';
+    if (typeof value === 'string' && value.length > 500) {
+      this.shortText = this.params.value.substr(0, 500);
+      this.isLongText = true;
+      console.log("1 T>>>",this.shortText, this.isLongText)
+    } else {
+      this.shortText = this.params.value;
+      console.log("1 F>>>",this.shortText, this.isLongText)
+    }
+  }
+
+  refresh(params: any): boolean {
+    this.params = params;
+    const value = params.value ?? '';
+    if (typeof value === 'string' && value.length > 500) {
+      this.shortText = this.params.value.substr(0, 500);
+      this.isLongText = true;
+      console.log("2 T>>>",this.shortText, this.isLongText)
+    } else {
+      this.shortText = this.params.value;
+      console.log("2 F>>>",this.shortText, this.isLongText)
+    }
+    this.showFullText = false; // Reset the text display state
+    console.log("Final>>>",this.shortText, this.isLongText)
+    return true;
+  }
+
+  toggleText(): void {
+    this.showFullText = !this.showFullText;
   }
 }
