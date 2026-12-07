@@ -52,8 +52,8 @@ export class MitosComponent {
       getRows: async (p: IGetRowsParams) => {
         this.gridApi.showLoadingOverlay();
 
-        const page = p.startRow / 100 + 1;
-        const pageSize = 100;
+        const page = p.startRow / 50 + 1;
+        const pageSize = 50;
 
         try {
           const response = await firstValueFrom(

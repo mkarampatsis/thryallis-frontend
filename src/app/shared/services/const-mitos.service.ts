@@ -32,6 +32,8 @@ export class ConstMitosService {
     { 
       field: 'org_owner.name', 
       headerName: 'Φορέας', 
+      wrapText: true,
+      autoHeight: true, 
       flex: 1, 
     },
     { 
@@ -47,7 +49,9 @@ export class ConstMitosService {
     },
     {
       field: "official_title", 
-      headerName: "Επίσημος Τίτλος", 
+      headerName: "Επίσημος Τίτλος",
+      wrapText: true,
+      autoHeight: true,  
       flex: 1
     },
     // { 
@@ -71,6 +75,8 @@ export class ConstMitosService {
     { 
       field: 'application_type', 
       headerName: 'Είδος Αίτησης', 
+      wrapText: true,
+      autoHeight: true, 
       flex: 1, 
     },
     // { 
