@@ -37,11 +37,11 @@ export class ConstMitosService {
       flex: 1, 
     },
     { 
-      field: 'provision_org_owner_directory.name', 
+      field: 'provision_org_directory', 
       headerName: 'Μονάδα',
       valueGetter: (params) => {
         if (!params.data) return '';
-        return params.data.provision_org_owner_directory.map((s: { name: string }) => s.name).join(', ');
+        return params.data.provision_org_directory.join(', ');
       },  
       flex: 1,
       wrapText: true,
