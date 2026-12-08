@@ -90,7 +90,7 @@ export class MitosComponent {
 
   onFilterChanged() {
     this.filterChange$.next();
-    // console.log('Filter changed, triggering data reload', this.gridApi.getFilterModel());
+    console.log('Filter changed, triggering data reload', this.gridApi.getFilterModel());
   }
 
   onSortChanged() {
@@ -198,13 +198,10 @@ export class HtmlCellRenderer implements ICellRendererAngularComp {
     if (typeof value === 'string' && value.length > 500) {
       this.shortText = this.params.value.substr(0, 500);
       this.isLongText = true;
-      console.log("2 T>>>",this.shortText, this.isLongText)
     } else {
       this.shortText = this.params.value;
-      console.log("2 F>>>",this.shortText, this.isLongText)
     }
     this.showFullText = false; // Reset the text display state
-    console.log("Final>>>",this.shortText, this.isLongText)
     return true;
   }
 
