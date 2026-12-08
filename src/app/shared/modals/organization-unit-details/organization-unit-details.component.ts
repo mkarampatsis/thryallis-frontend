@@ -18,6 +18,7 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../../state/app.state';
 import { setOrgnizationalUnitremitsFinalized } from '../../state/organizational-units.state';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-organization-unit-details',
@@ -30,6 +31,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
     NgbAccordionModule,
     NgbAlertModule,
     NgbTooltipModule,
+    RouterLink
   ],
   templateUrl: './organization-unit-details.component.html',
   styleUrl: './organization-unit-details.component.css',
@@ -62,6 +64,8 @@ export class OrganizationUnitDetailsComponent {
   organizationalUnitRemitsFinalized: boolean = false;
   modalRef: any;
 
+  numOfMitosProcedures: number = 0;
+
   ngOnInit() {
     this.organizationalUnitService
       .getOrganizationalUnitDetails(this.organizationalUnitCode)
@@ -69,6 +73,14 @@ export class OrganizationUnitDetailsComponent {
       .subscribe((data) => {
         this.organizationalUnit = data;
         // console.log(">>1",this.organizationalUnit);
+      });
+
+      this.organizationalUnitService
+      .getMitosByOrganizationalUnitsCode(this.organizationalUnitCode)
+      .pipe(take(1))
+      .subscribe((data) => {
+        this.numOfMitosProcedures = data.length;
+        console.log(">>",data);
       });
 
     this.getRemits(this.organizationalUnitCode)
@@ -93,6 +105,8 @@ export class OrganizationUnitDetailsComponent {
       .subscribe((data) => {
         this.legalProvisions = data;
       });
+
+
   }
 
   constructor() {

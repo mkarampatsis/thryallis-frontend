@@ -12,6 +12,7 @@ import { Observable } from 'rxjs';
 
 const APIPREFIX_APOGRAFI = `${environment.apiUrl}/apografi/organization`;
 const APIPREFIX_PSPED = `${environment.apiUrl}/psped/foreas`;
+const APIPREFIX_MITOS = `${environment.apiUrl}/mitos`;
 
 @Injectable({
     providedIn: 'root',
@@ -41,5 +42,10 @@ export class OrganizationService {
 
   getTreeSdad(code: string): Observable<IOrganizationTreeSdadNode[]> {
     return this.http.get<IOrganizationTreeSdadNode[]>(`${APIPREFIX_PSPED}/${code}/treeSdad`);
+  }
+
+  getMitosByOrganizationCode(code: string): Observable<any> {
+    const url = `${APIPREFIX_MITOS}/organization/${code}`;
+    return this.http.get<any>(url);
   }
 }

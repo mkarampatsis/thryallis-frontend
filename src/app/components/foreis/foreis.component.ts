@@ -15,12 +15,11 @@ import { ConstService } from 'src/app/shared/services/const.service';
 import { ModalService } from 'src/app/shared/services/modal.service';
 import { OrganizationService } from 'src/app/shared/services/organization.service';
 import { ForeasService } from 'src/app/shared/services/foreas.service';
-import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-foreis',
   standalone: true,
-  imports: [CommonModule, AgGridAngular, GridLoadingOverlayComponent, RouterLink],
+  imports: [CommonModule, AgGridAngular, GridLoadingOverlayComponent],
   templateUrl: './foreis.component.html',
   styleUrl: './foreis.component.css',
 })

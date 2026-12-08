@@ -306,12 +306,23 @@
     </div>
 </div>
 
-<div class="d-flex justify-content-end m-3">
-    <button
-        ngbAutofocus
-        type="button"
-        class="btn btn-primary"
-        (click)="modalRef.close()">
-        Επιστροφή
-    </button>
+<div class="d-flex justify-content-between m-3">
+  <a 
+    routerLink="mitos" 
+    [queryParams]="{ filterColumn: 'org_owner.name', filterValue: organizationalUnit?.preferredLabel }"
+    class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
+    (click)="modalRef.close()"
+  >
+    @if (numOfMitosProcedures > 0) {
+      {{numOfMitosProcedures}} 
+    }
+    Διαδικασίες στο Μητρώο Διαδικασιών (ΜΙΤΟΣ)
+  </a>
+  <button
+    ngbAutofocus
+    type="button"
+    class="btn btn-primary"
+    (click)="modalRef.close()">
+    Επιστροφή
+  </button>
 </div>

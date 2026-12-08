@@ -12,6 +12,7 @@ import { ListLegalProvisionsComponent } from '../../components/list-legal-provis
 import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 // import { OrganizationTreeComponent } from '../../components/organization-tree/organization-tree.component';
 import { OrganizationTreeSdadComponent } from '../../components/organization-tree-sdad/organization-tree-sdad.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-organization-details',
@@ -22,8 +23,9 @@ import { OrganizationTreeSdadComponent } from '../../components/organization-tre
     ListLegalProvisionsComponent,
     NgbAccordionModule,
     // OrganizationTreeComponent,
-    OrganizationTreeSdadComponent
-  ],
+    OrganizationTreeSdadComponent,
+    RouterLink
+],
   templateUrl: './organization-details.component.html',
   styleUrl: './organization-details.component.css',
 })
@@ -39,6 +41,8 @@ export class OrganizationDetailsComponent {
   legalProvisions: ILegalProvision[] = [];
   foreas: IForeas;
   level: string;
+
+  numOfMitosProcedures: number = 0;
 
   ngOnInit() {
     this.organizationService
@@ -58,8 +62,16 @@ export class OrganizationDetailsComponent {
               .subscribe((data) => {
                 this.legalProvisions = data;
               });
+            this.organizationService
+              .getMitosByOrganizationCode(this.foreas.code)
+              .pipe(take(1))
+              .subscribe((data) => {
+                this.numOfMitosProcedures = data.length;
+              });
           });
       });
+
+    
   }
 
   descriptionMap(entry: { description: string }[] | undefined) {

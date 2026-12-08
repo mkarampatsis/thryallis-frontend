@@ -9,6 +9,10 @@ import { IOrganizationList } from 'src/app/shared/interfaces/organization/organi
 import { GridLoadingOverlayComponent } from 'src/app/shared/modals/grid-loading-overlay/grid-loading-overlay.component';
 import { ConstMitosService } from 'src/app/shared/services/const-mitos.service';
 import { MitosService } from 'src/app/shared/services/mitos.service';
+import { ActivatedRoute } from '@angular/router';
+import { OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
+
 
 @Component({
   selector: 'app-mitos',
@@ -17,12 +21,12 @@ import { MitosService } from 'src/app/shared/services/mitos.service';
   templateUrl: './mitos.component.html',
   styleUrl: './mitos.component.css',
 })
-export class MitosComponent {
+export class MitosComponent implements OnDestroy {
   mitosService = inject(MitosService);
   constMitosService = inject(ConstMitosService);
+  private route = inject(ActivatedRoute);
+  private queryParamsSub?: Subscription;
 
-  private showCheckboxes = false;
-  
   defaultColDef = this.constMitosService.defaultColDef;
   colDefs: ColDef[] = this.constMitosService.MITOS_COL_DEFS;
   autoSizeStrategy = this.constMitosService.autoSizeStrategy;
@@ -34,19 +38,19 @@ export class MitosComponent {
   private filterChange$ = new Subject<void>();
   private sortChange$ = new Subject<void>();
 
-  // ngOnInit() {
-  //   this.colDefs = this.constMitosService.MITOS_COL_DEFS.map((col, index) => {
-  //     if (index === 0 && !this.showCheckboxes) {
-  //       return { ...col, hide: true };
-  //     }
-  //     return col;
-  //   });
-  // }
-
   onGridReady(params: GridReadyEvent<IMitos[]>): void {
     this.gridApi = params.api;
 
     this.restoreGridState();
+
+    this.queryParamsSub = this.route.queryParamMap.subscribe(params => {
+      const column = params.get('filterColumn');
+      const value = params.get('filterValue');
+
+      if (column && value !== null) {
+        this.applyRouteFilter(column, value);
+      }
+    });
 
     const datasource: IDatasource = {
       getRows: async (p: IGetRowsParams) => {
@@ -90,7 +94,6 @@ export class MitosComponent {
 
   onFilterChanged() {
     this.filterChange$.next();
-    console.log('Filter changed, triggering data reload', this.gridApi.getFilterModel());
   }
 
   onSortChanged() {
@@ -151,6 +154,30 @@ export class MitosComponent {
       this.gridApi.refreshInfiniteCache?.();
       this.gridApi.refreshServerSide?.({ purge: true });
     }
+  }
+ 
+  private applyRouteFilter(column: string, value: string): void {
+    // Use the AG Grid column IDs (colId/field) defined in MITOS_COL_DEFS.
+    const allowedColumns = ['org_owner.name', 'provision_org_directory'];
+
+    if (!allowedColumns.includes(column)) {
+      return;
+    }
+
+    this.gridApi.setFilterModel({
+      [column]: {
+        filterType: 'text',
+        type: 'contains',
+        filter: value,
+      },
+    });
+
+    // The filter model change should trigger a new request for the datasource.
+    this.gridApi.onFilterChanged();
+  }
+  
+  ngOnDestroy(): void {
+    this.queryParamsSub?.unsubscribe();
   }
 }
 
