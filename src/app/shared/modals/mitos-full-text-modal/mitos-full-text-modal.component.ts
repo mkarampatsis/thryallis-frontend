@@ -13,31 +13,20 @@ export class MitosFullTextModalComponent {
   modalService = inject(ModalService);
   modalRef: any;
 
-  mitos = {};
-  searchTerm = '';
-  expanded = false;
+  mitos: IMitos = {
+    org_owner: { id: "", name: "" },
+    provision_org_owner_directory: [{ id: "", title: { el: "" } }],
+    service_id: "",
+    description: "",
+    official_title: "",
+    alternative_titles: [],
+    application_type: "",
+    application_submission_type: []
+  };
+  
+  init(data: {mitos: IMitos}) {
 
-  highlightedText = '';
-
-  init(data: { text: string; searchTerm: string }) {
-
-    console.log("MITOS FULL TEXT MODAL INIT", data);
-    this.mitos = data.text;
-    this.searchTerm = data.searchTerm;
-    this.update();
-  }
-
-  update() {
-    const base = this.mitos as string;
-
-    if (!this.searchTerm) {
-      this.highlightedText = base;
-      return;
-    }
-
-    const escaped = this.searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(escaped, 'gi');
-
-    this.highlightedText = base.replace(regex, m => `<mark>${m}</mark>`);
-  }
+    this.mitos = data.mitos
+    console.log("MITOS FULL TEXT MODAL INIT", data.mitos);
+  }  
 }

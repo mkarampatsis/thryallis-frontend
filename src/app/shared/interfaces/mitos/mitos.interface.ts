@@ -1,6 +1,6 @@
 export interface IMitos {
   org_owner: { id: string; name: string };
-  provision_org_owner_directory: { id: string; name: string };
+  provision_org_owner_directory: [{ id: string; title: { el: string } }];
   service_id: string;
   description: string;
   official_title: string;

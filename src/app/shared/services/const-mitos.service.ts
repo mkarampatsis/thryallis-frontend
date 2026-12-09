@@ -52,7 +52,7 @@ export class ConstMitosService {
     },
     { 
       field: 'provision_org_owner_directory', 
-      headerName: 'Μονάδα Διαδικασίας',
+      headerName: 'Μονάδες Διαδικασίας',
       valueGetter: (params) => {
         if (!params.data) return '';
         return params.data.provision_org_owner_directory.map((org: { title: { el: string } }) => org.title.el).join(', ');

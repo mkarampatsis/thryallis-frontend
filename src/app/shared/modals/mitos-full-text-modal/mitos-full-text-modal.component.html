@@ -1,12 +1,21 @@
 <div class="d-flex justify-content-between m-3">
-  <span class="h5">Διαδικασία Εθνικού Μητρώου Διοικητικών Διαδικασιών</span>
+  <span class="h5">Διαδικασία {{mitos.service_id}} του Εθνικού Μητρώου Διοικητικών Διαδικασιών</span>
 
   <button type="button" class="btn-close" (click)="modalRef.dismiss()">
   </button>
 </div>
 
 <div class="modal-body">
-  <div [innerHTML]="highlightedText" class="full-text"></div>
+  <div class="mb-2"><strong>Επίσημος Τίτλος Διαδικασίας:</strong>{{mitos.official_title}}</div>
+  <div class="mb-2"><strong>Περιγραφή Διαδικασίας:</strong>{{mitos.description}}</div>
+  <div class="mb-2"><strong>Φορέας Διαδικασίας:</strong>{{mitos.org_owner.name}}</div>
+  <div class="mb-2">
+    <strong>Μονάδες Διαδικασίας:</strong>
+    @for (item of mitos.provision_org_owner_directory; track item) {
+      <span>{{item.title.el}}</span>
+    }
+    <!-- {{mitos.provision_org_owner_directory}} -->
+  </div>
 </div>
 
 <div class="d-flex justify-content-end m-3">

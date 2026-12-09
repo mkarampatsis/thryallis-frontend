@@ -83,17 +83,6 @@ export class MitosComponent implements OnDestroy {
     this.gridApi.setGridOption('datasource', datasource);
   }
 
-  onCellClicked(event: any): void {
-    // if (event.colDef.field == "preferredLabel") {
-    //   this.modalService.showOrganizationDetails(event.data.code);
-    // } else if (event.colDef.field == "subOrganizationOf.preferredLabel") {
-    //   this.modalService.showOrganizationDetails(event.data.subOrganizationOf.code);
-    // } 
-    console.log(event);
-    const url = `https://id.mitos.gov.gr/${event.data.service_id}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-
   onFilterChanged() {
     this.filterChange$.next();
   }
