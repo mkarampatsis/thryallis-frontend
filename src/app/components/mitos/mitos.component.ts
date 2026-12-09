@@ -27,6 +27,8 @@ export class MitosComponent implements OnDestroy {
   private route = inject(ActivatedRoute);
   private queryParamsSub?: Subscription;
 
+  rowHeight = 150;
+
   defaultColDef = this.constMitosService.defaultColDef;
   colDefs: ColDef[] = this.constMitosService.MITOS_COL_DEFS;
   autoSizeStrategy = this.constMitosService.autoSizeStrategy;
@@ -158,7 +160,7 @@ export class MitosComponent implements OnDestroy {
  
   private applyRouteFilter(column: string, value: string): void {
     // Use the AG Grid column IDs (colId/field) defined in MITOS_COL_DEFS.
-    const allowedColumns = ['org_owner.name', 'provision_org_directory'];
+    const allowedColumns = ['org_owner.name', 'provision_org_owner_directory'];
 
     if (!allowedColumns.includes(column)) {
       return;
@@ -178,61 +180,5 @@ export class MitosComponent implements OnDestroy {
   
   ngOnDestroy(): void {
     this.queryParamsSub?.unsubscribe();
-  }
-}
-
-@Component({
-  selector: 'app-html-cell-renderer',
-  standalone: true,
-  imports: [NgIf],
-  template: `
-    <div
-      [innerHTML]="shortText"
-      *ngIf="!showFullText"></div>
-    <div
-      [innerHTML]="params.value"
-      *ngIf="showFullText"></div>
-    <button
-      class="btn btn-info btn-sm mb-2"
-      *ngIf="isLongText"
-      (click)="toggleText()">
-      {{ showFullText ? 'Σύμπτυξη' : 'Περισσότερα' }}
-    </button>
-  `,
-})
-export class HtmlCellRenderer implements ICellRendererAngularComp {
-  params: any;
-  showFullText = false;
-  shortText = '';
-  isLongText = false;
-
-  agInit(params: any): void {
-    this.params = params;
-    const value = params.value ?? '';
-    if (typeof value === 'string' && value.length > 500) {
-      this.shortText = this.params.value.substr(0, 500);
-      this.isLongText = true;
-      // console.log("1 T>>>",this.shortText, this.isLongText)
-    } else {
-      this.shortText = this.params.value;
-      // console.log("1 F>>>",this.shortText, this.isLongText)
-    }
-  }
-
-  refresh(params: any): boolean {
-    this.params = params;
-    const value = params.value ?? '';
-    if (typeof value === 'string' && value.length > 500) {
-      this.shortText = this.params.value.substr(0, 500);
-      this.isLongText = true;
-    } else {
-      this.shortText = this.params.value;
-    }
-    this.showFullText = false; // Reset the text display state
-    return true;
-  }
-
-  toggleText(): void {
-    this.showFullText = !this.showFullText;
   }
 }

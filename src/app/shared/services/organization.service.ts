@@ -11,6 +11,7 @@ import {
 import { Observable } from 'rxjs';
 
 const APIPREFIX_APOGRAFI = `${environment.apiUrl}/apografi/organization`;
+const APIPREFIX_SDAD = `${environment.apiUrl}/sdad/organization`;
 const APIPREFIX_PSPED = `${environment.apiUrl}/psped/foreas`;
 const APIPREFIX_MITOS = `${environment.apiUrl}/mitos`;
 
@@ -31,7 +32,8 @@ export class OrganizationService {
   }
 
   getOrganizationDetails(code: string): Observable<IOrganization> {
-      const url = `${APIPREFIX_APOGRAFI}/${code}`;
+      // const url = `${APIPREFIX_APOGRAFI}/${code}`;
+      const url = `${APIPREFIX_SDAD}/${code}`;
       return this.http.get<IOrganization>(url);
   }
 

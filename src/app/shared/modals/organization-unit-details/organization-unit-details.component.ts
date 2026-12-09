@@ -65,38 +65,33 @@ export class OrganizationUnitDetailsComponent {
   modalRef: any;
 
   numOfMitosProcedures: number = 0;
+  loading: boolean = false;
 
   ngOnInit() {
+    this.loading = true;
     this.organizationalUnitService
       .getOrganizationalUnitDetails(this.organizationalUnitCode)
       .pipe(take(1))
       .subscribe((data) => {
         this.organizationalUnit = data;
-        // console.log(">>1",this.organizationalUnit);
       });
 
-      this.organizationalUnitService
+    this.organizationalUnitService
       .getMitosByOrganizationalUnitsCode(this.organizationalUnitCode)
       .pipe(take(1))
       .subscribe((data) => {
         this.numOfMitosProcedures = data.length;
-        console.log(">>",data);
+        console.log(">>> numOfMitosProcedures", this.numOfMitosProcedures)
+        this.loading = false;
       });
 
     this.getRemits(this.organizationalUnitCode)
-    // this.remitService
-    //     .getRemitsByCode(this.organizationalUnitCode)
-    //     .pipe(take(1))
-    //     .subscribe((data) => {
-    //         this.remits = data;
-    //     });
 
     this.organizationalUnitService
       .getMonadaPsped(this.organizationalUnitCode)
       .pipe(take(1))
       .subscribe((data) => {
         this.organizationalUnitRemitsFinalized = data.remitsFinalized;
-        // console.log(">>2",data.provisionText);
         this.provisionText = data.provisionText
       });
 
@@ -105,8 +100,6 @@ export class OrganizationUnitDetailsComponent {
       .subscribe((data) => {
         this.legalProvisions = data;
       });
-
-
   }
 
   constructor() {
@@ -114,23 +107,11 @@ export class OrganizationUnitDetailsComponent {
       () => {
         if (this.legalProvisionsNeedUpdate()) {
           this.getRemits(this.organizationalUnitCode)
-          // this.remitService
-          //     .getRemitsByCode(this.organizationalUnitCode)
-          //     .pipe(take(1))
-          //     .subscribe((data) => {
-          //         this.remits = data;
-          //     });
           this.legalProvisionsNeedUpdate.set(false);
         }
 
         if (this.remitsNeedUpdate()) {
           this.getRemits(this.organizationalUnitCode)
-          // this.remitService
-          //     .getRemitsByCode(this.organizationalUnitCode)
-          //     .pipe(take(1))
-          //     .subscribe((data) => {
-          //         this.remits = data;
-          //     });
           this.remitsNeedUpdate.set(false);
         }
       },
@@ -155,7 +136,6 @@ export class OrganizationUnitDetailsComponent {
   }
 
   updateRemit(remit: IRemit) {
-    // console.log(this.organizationalUnitCode, this.organizationUnitPrefferedLabel(this.organizationalUnitCode));
     this.modalService.editRemit(
       {
         preferredLabel: this.organizationUnitPrefferedLabel(this.organizationalUnitCode),

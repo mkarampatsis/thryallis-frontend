@@ -51,6 +51,7 @@ import { OtaDetailsComponent } from '../modals/ota-details/ota-details.component
 import { RemitFullTextModalComponent } from '../modals/remit-full-text-modal/remit-full-text-modal.component';
 import { UserAccessesGsisComponent } from '../modals/user-accesses-gsis/user-accesses-gsis.component';
 import { LogDetailsByIdComponent } from '../modals/log-details-by-id/log-details-by-id.component';
+import { MitosFullTextModalComponent } from '../modals/mitos-full-text-modal/mitos-full-text-modal.component';
 
 @Injectable({
   providedIn: 'root',
@@ -490,5 +491,16 @@ export class ModalService {
     modalRef.componentInstance.data = data;
     modalRef.componentInstance.modalRef = modalRef;
   }  
+
+  // Mitos
+  showFullMitosText(data: { text: string; searchTerm: string }) {
+    const modalRef = this.modalService.open(MitosFullTextModalComponent, { 
+      size: 'lg',
+      centered: true,
+      backdrop: 'static', 
+  });
+    modalRef.componentInstance.modalRef = modalRef;
+    modalRef.componentInstance.init(data);
+  }
 }
 

@@ -10,6 +10,7 @@ import {
 import { IOrganizationUnitPSPED } from '../interfaces/organization-unit/organizational-unit-psped.interface';
 
 const APIPREFIX_APOGRAFI = `${environment.apiUrl}/apografi/organizationalUnit`;
+const APIPREFIX_SDAD= `${environment.apiUrl}/sdad/organizationalUnit`;
 const APIPREFIX_PSPED = `${environment.apiUrl}/psped`;
 const APIPREFIX_MITOS = `${environment.apiUrl}/mitos`;
 
@@ -35,7 +36,7 @@ export class OrganizationalUnitService {
   }
 
   getOrganizationalUnitDetails(code: string): Observable<IOrganizationUnit> {
-    const url = `${APIPREFIX_APOGRAFI}/${code}`;
+    const url = `${APIPREFIX_SDAD}/${code}`;
     return this.http.get<IOrganizationUnit>(url);
   }
 

@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { HtmlCellRenderer, } from 'src/app/components/mitos/mitos.component';
 
 import {
   ColDef,
@@ -7,6 +6,7 @@ import {
   SizeColumnsToFitGridStrategy,
   SizeColumnsToFitProvidedWidthStrategy
 } from 'ag-grid-community';
+import { MitosHTMLCellRendererShowButtonComponent } from '../components/mitos-html-cell-renderer-show-button/mitos-html-cell-renderer-show-button.component';
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +21,6 @@ export class ConstMitosService {
     wrapHeaderText: true,
     autoHeaderHeight: true,
     wrapText: true,
-    autoHeight: true, 
   };
 
   autoSizeStrategy:
@@ -44,8 +43,7 @@ export class ConstMitosService {
      { 
       field: 'description', 
       headerName: 'Περιγραφή Διαδικασίας', 
-      flex: 1,
-      cellRenderer: HtmlCellRenderer
+      flex: 2,
     },
     { 
       field: 'org_owner.name', 
@@ -60,6 +58,15 @@ export class ConstMitosService {
         return params.data.provision_org_owner_directory.map((org: { title: { el: string } }) => org.title.el).join(', ');
       },  
       flex: 1,
-    },        
+    }, 
+    {
+      field: 'description',
+      headerName: '',
+      flex: 0.5,
+      cellRenderer: MitosHTMLCellRendererShowButtonComponent,
+      cellStyle: { 'white-space': 'normal', 'display': 'flex', 'justify-content': 'center', 'align-items': 'center' },
+      filter: false,
+      sortable: false,
+    },       
   ];
 }
