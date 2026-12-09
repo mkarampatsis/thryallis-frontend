@@ -42,9 +42,11 @@ export class OrganizationDetailsComponent {
   foreas: IForeas;
   level: string;
 
+  loading: boolean = false;
   numOfMitosProcedures: number = 0;
 
   ngOnInit() {
+    this.loading = true;
     this.organizationService
       .getOrganizationDetails(this.organizationCode)
       .pipe(take(1))
@@ -67,6 +69,7 @@ export class OrganizationDetailsComponent {
               .pipe(take(1))
               .subscribe((data) => {
                 this.numOfMitosProcedures = data.length;
+                this.loading = false;
               });
           });
       });

@@ -63,7 +63,7 @@ export class OrganizationalUnitService {
   }
 
   getMitosByOrganizationalUnitsCode(code: string): Observable<any> {
-    const url = `${APIPREFIX_MITOS}/organizationalUnits/${code}`;
+    const url = `${APIPREFIX_MITOS}/organizationalUnit/${code}`;
     return this.http.get<any>(url);
   }
 }

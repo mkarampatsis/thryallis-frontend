@@ -212,10 +212,10 @@ export class HtmlCellRenderer implements ICellRendererAngularComp {
     if (typeof value === 'string' && value.length > 500) {
       this.shortText = this.params.value.substr(0, 500);
       this.isLongText = true;
-      console.log("1 T>>>",this.shortText, this.isLongText)
+      // console.log("1 T>>>",this.shortText, this.isLongText)
     } else {
       this.shortText = this.params.value;
-      console.log("1 F>>>",this.shortText, this.isLongText)
+      // console.log("1 F>>>",this.shortText, this.isLongText)
     }
   }
 

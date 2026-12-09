@@ -32,6 +32,11 @@ export class ConstMitosService {
 
   MITOS_COL_DEFS: ColDef[] = [
     {
+      field: "service_id", 
+      headerName: "Κωδικός Διαδικασίας",
+      flex: 0.5
+    },
+    {
       field: "official_title", 
       headerName: "Επίσημος Τίτλος Διαδικασίας",
       flex: 1
@@ -48,42 +53,13 @@ export class ConstMitosService {
       flex: 1, 
     },
     { 
-      field: 'provision_org_directory', 
+      field: 'provision_org_owner_directory', 
       headerName: 'Μονάδα Διαδικασίας',
       valueGetter: (params) => {
         if (!params.data) return '';
-        return params.data.provision_org_directory.join(', ');
+        return params.data.provision_org_owner_directory.map((org: { title: { el: string } }) => org.title.el).join(', ');
       },  
       flex: 1,
-    },
-    
-    // { 
-    //   field: 'alternative_titles', 
-    //   headerName: 'Εναλλακτικοί Τίτλοι', 
-    //   flex: 1,
-    //   valueGetter: (params) => {
-    //     if (!params.data) return '';
-    //     return params.data.alternative_titles.join(', ');
-    //   }, 
-    //   wrapText: true,
-    //   autoHeight: true,
-    // },
-   
-    // { 
-    //   field: 'application_type', 
-    //   headerName: 'Είδος Αίτησης', 
-    //   flex: 1, 
-    // },
-    // { 
-    //   field: 'application_submission_type', 
-    //   headerName: 'Κατάθεση από (αίτηση)', 
-    //   flex: 1,
-    //   valueGetter: (params) => {
-    //     if (!params.data) return '';
-    //     return params.data.application_submission_type.join(', ');
-    //   },
-    //   wrapText: true,
-    //   autoHeight: true,
-    // }      
+    },        
   ];
 }
