@@ -19,6 +19,7 @@ export class MitosHTMLCellRendererShowButtonComponent {
   
   agInit(params: any): void {
     this.params = params;
+    console.log("MITOS", params);
     const value = typeof params.value === 'string' ? params.value : '';
     
     if (value.length > 300) {
@@ -35,6 +36,6 @@ export class MitosHTMLCellRendererShowButtonComponent {
   }
 
   toggleText(): void {
-    this.modalService.showFullMitosText({ text: this.params.value, searchTerm: this.params.context?.searchTerm || '' });
+    this.modalService.showFullMitosText({ mitos: this.params.data });
   }
 }

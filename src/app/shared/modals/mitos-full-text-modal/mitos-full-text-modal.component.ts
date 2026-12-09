@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ModalService } from '../../services/modal.service';
+import { IMitos } from '../../interfaces/mitos/mitos.interface';
 
 @Component({
   selector: 'app-mitos-full-text-modal',
@@ -12,7 +13,7 @@ export class MitosFullTextModalComponent {
   modalService = inject(ModalService);
   modalRef: any;
 
-  text = '';
+  mitos = {};
   searchTerm = '';
   expanded = false;
 
@@ -20,13 +21,14 @@ export class MitosFullTextModalComponent {
 
   init(data: { text: string; searchTerm: string }) {
 
-    this.text = data.text;
+    console.log("MITOS FULL TEXT MODAL INIT", data);
+    this.mitos = data.text;
     this.searchTerm = data.searchTerm;
     this.update();
   }
 
   update() {
-    const base = this.text;
+    const base = this.mitos as string;
 
     if (!this.searchTerm) {
       this.highlightedText = base;

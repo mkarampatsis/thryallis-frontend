@@ -52,6 +52,7 @@ import { RemitFullTextModalComponent } from '../modals/remit-full-text-modal/rem
 import { UserAccessesGsisComponent } from '../modals/user-accesses-gsis/user-accesses-gsis.component';
 import { LogDetailsByIdComponent } from '../modals/log-details-by-id/log-details-by-id.component';
 import { MitosFullTextModalComponent } from '../modals/mitos-full-text-modal/mitos-full-text-modal.component';
+import { IMitos } from '../interfaces/mitos/mitos.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -493,7 +494,7 @@ export class ModalService {
   }  
 
   // Mitos
-  showFullMitosText(data: { text: string; searchTerm: string }) {
+  showFullMitosText(data: { mitos: IMitos }) {
     const modalRef = this.modalService.open(MitosFullTextModalComponent, { 
       size: 'lg',
       centered: true,
